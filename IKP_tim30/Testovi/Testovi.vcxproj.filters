@@ -27,6 +27,15 @@
     <ClCompile Include="TestHashMapa.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="TestAlarmi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Server\Alarmi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Server\Tacke.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Testovi.h">

@@ -143,7 +143,10 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\Server\Alarmi.c" />
+    <ClCompile Include="..\Server\Tacke.c" />
     <ClCompile Include="main.c" />
+    <ClCompile Include="TestAlarmi.c" />
     <ClCompile Include="TestHashMapa.c" />
     <ClCompile Include="TestKruzniBafer.c" />
     <ClCompile Include="TestMreza.c" />

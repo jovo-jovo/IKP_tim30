@@ -143,10 +143,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Alarmi.c" />
     <ClCompile Include="main.c" />
+    <ClCompile Include="Tacke.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Alarmi.h" />
     <ClInclude Include="Operateri.h" />
+    <ClInclude Include="Tacke.h" />
     <ClInclude Include="Zahtev.h" />
   </ItemGroup>
   <ItemGroup>
@@ -156,6 +160,9 @@
     <ProjectReference Include="..\StrukturePodataka\StrukturePodataka.vcxproj">
       <Project>{fbb139bc-a014-417f-b86c-dc934807326b}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="tacke.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

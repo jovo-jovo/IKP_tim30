@@ -23,4 +23,7 @@ void test_kruzniBaferNiti(void);
 
 void test_hashMapa(void);
 
+void test_tacke(void);
+void test_alarmi(void);
+
 #endif

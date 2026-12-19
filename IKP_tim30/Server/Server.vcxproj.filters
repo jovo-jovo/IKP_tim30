@@ -18,6 +18,12 @@
     <ClCompile Include="main.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Alarmi.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Tacke.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Operateri.h">
@@ -26,5 +32,14 @@
     <ClInclude Include="Zahtev.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Alarmi.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tacke.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="tacke.txt" />
   </ItemGroup>
 </Project>
