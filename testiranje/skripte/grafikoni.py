@@ -62,11 +62,11 @@ def grafikon(fajl, naslov, jedinica, serije, sirina=760, visina=300):
 
 
 grafikon("cpu.svg", "CPU servera", "%", [("Server (100% = jedno jezgro)", kolona(r"Process(Server)\% Processor Time"), "#1f6feb"),
-                                        ("ceo racunar", kolona(r"Processor(_Total)\% Processor Time"), "#d4a72c")])
+                                        ("ceo računar", kolona(r"Processor(_Total)\% Processor Time"), "#d4a72c")])
 grafikon("memorija.svg", "Memorija servera", "KB", [("Private Bytes", [v / 1024 for v in kolona(r"Process(Server)\Private Bytes")], "#1f6feb"),
                                                     ("Working Set", [v / 1024 for v in kolona(r"Process(Server)\Working Set")], "#2da44e")])
 grafikon("handle_niti.svg", "Handle-ovi i niti servera", "broj", [("Handle Count", kolona(r"Process(Server)\Handle Count"), "#1f6feb"),
                                                                  ("Thread Count", kolona(r"Process(Server)\Thread Count"), "#cf222e")])
 grafikon("context_switch.svg", "Context switch-evi (ceo sistem)", "po sekundi", [("Context Switches/sec", kolona(r"System\Context Switches/sec"), "#8250df")])
-grafikon("mreza.svg", "Mrezno opterecenje (TCP, ukljucen loopback)", "segmenata/s", [("TCPv4 Segments/sec", kolona(r"TCPv4\Segments/sec"), "#bf3989")])
+grafikon("mreza.svg", "Mrežno opterećenje (TCP, uključen loopback)", "segmenata/s", [("TCPv4 Segments/sec", kolona(r"TCPv4\Segments/sec"), "#bf3989")])
 print("grafikoni:", izlaz)

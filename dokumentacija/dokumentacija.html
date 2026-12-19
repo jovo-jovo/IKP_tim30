@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>IKP Projekat 30 Dokumentacija</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.38; color: #111; margin: 0; background: #fff; }
+  h1 { font-family: "Calibri Light", Calibri, sans-serif; font-weight: 300; color: #2F5496; font-size: 24pt; margin: 0 0 4px; }
+  h2 { font-family: "Calibri Light", Calibri, sans-serif; font-weight: 300; color: #2F5496; font-size: 17pt; margin: 22px 0 8px; }
+  h3 { font-family: Calibri, sans-serif; color: #1F3763; font-size: 12pt; margin: 14px 0 4px; }
+  p { margin: 6px 0; text-align: justify; }
+  .sub { color: #555; margin-bottom: 14px; }
+  ol, ul { margin: 4px 0 6px; padding-left: 26px; }
+  li { margin: 2px 0; }
+  code, .m { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 10pt; }
+  th, td { border: 1px solid #9aa5b8; padding: 3px 6px; vertical-align: top; text-align: left; }
+  th { background: #dfe6f2; }
+  td.r, th.r { text-align: right; }
+  figure { margin: 10px 0; text-align: center; break-inside: avoid; }
+  figcaption { font-size: 9.5pt; color: #444; margin-top: 2px; }
+  svg { max-width: 100%; height: auto; }
+  img.graf { width: 49%; }
+  .page { break-before: page; }
+  .avoid { break-inside: avoid; }
+  .note { font-size: 10pt; color: #333; }
+  .naslovna { text-align: center; padding-top: 70mm; }
+  .naslovna h1 { font-size: 28pt; }
+  .naslovna .sub { font-size: 13pt; margin-top: 10px; }
+  .sadrzaj { margin: 40mm auto 0; width: 60%; text-align: left; font-size: 12pt; }
+</style>
+</head>
+<body>
+
+<div class="naslovna">
+  <h1>Projekat 30 — SCADA: alarm server</h1>
+  <div class="sub">Industrijski komunikacioni protokoli · Završna dokumentacija · 2026/27</div>
+  <div class="sub">Tim 30</div>
+  <ol class="sadrzaj">
+    <li>Uvod</li>
+    <li>Dizajn</li>
+    <li>Strukture podataka</li>
+    <li>Rezultati testiranja</li>
+    <li>Zaključak</li>
+    <li>Potencijalna unapređenja</li>
+  </ol>
+</div>
+
+<!-- ===================================================================== -->
+<h2 class="page">1. Uvod</h2>
+
+<p>Zadatak je alarm server za SCADA sistem. Simulatori udaljenih stanica (RTU) šalju serveru merenja. Za svaku tačku
+zadate su donja i gornja granica i histerezis. Kada merenje izađe iz granica, server pravi alarm, a alarm prolazi kroz
+stanja <i>aktivan</i>, <i>potvrđen</i> i <i>nestao</i> (vrednost se vratila u granice, uz histerezis). Operateri se
+povezuju na server, u realnom vremenu dobijaju nove alarme i promene stanja i potvrđuju alarme; potvrdu jednog operatera
+vide svi. Operater koji se tek poveže odmah dobija sve aktivne i nepotvrđene alarme, a alarm koji je i nestao i potvrđen
+briše se sa liste.</p>
+
+<p>Server implementira interfejs <span class="m">SendMeasurement(int point, double value)</span> za RTU i
+<span class="m">Connect()</span>, <span class="m">GetActiveAlarms()</span> i <span class="m">Acknowledge(int alarmId)</span>
+za operatere. Sistem je napisan u programskom jeziku C za Windows (Visual Studio, WinSock2). Procesi komuniciraju preko
+TCP socket-a, sve strukture podataka napisane su samostalno (bez STL-a), a niti se sinhronizuju kritičnim sekcijama,
+semaforima i događajima (Win32 API).</p>
+
+<h3>Organizacija rešenja</h3>
+<table class="avoid">
+<tr><th>Projekat</th><th>Vrsta</th><th>Sadržaj</th></tr>
+<tr><td><span class="m">Server</span></td><td>konzolna aplikacija</td><td>SCADA alarm server: niti TR, TOP, TOZ i TS, tačke i alarmi, operateri</td></tr>
+<tr><td><span class="m">RtuSimulator</span></td><td>konzolna aplikacija</td><td>simulator 1–50 RTU-ova; svaki RTU je posebna nit sa svojom TCP vezom</td></tr>
+<tr><td><span class="m">Operater</span></td><td>konzolna aplikacija</td><td>operater: komande <span class="m">get</span>, <span class="m">ack &lt;id&gt;</span>, <span class="m">kraj</span>; nit TP prima i prikazuje alarme i meri kašnjenje</td></tr>
+<tr><td><span class="m">Mreza</span></td><td>statička biblioteka</td><td>rad sa socket-ima, format i (de)serijalizacija poruka</td></tr>
+<tr><td><span class="m">StrukturePodataka</span></td><td>statička biblioteka</td><td>kružni bafer, hash mapa, dvostruko spregnuta lista, proširivi bafer</td></tr>
+<tr><td><span class="m">Testovi</span></td><td>konzolna aplikacija</td><td>testovi struktura podataka, mreže, tačaka i tabele prelaza alarma</td></tr>
+</table>
+
+<p>Kod je podeljen na <span class="m">.h</span> i <span class="m">.c</span> fajlove, svaka funkcija ima komentar iznad
+sebe, a zajednički delovi (strukture podataka i rad sa socket-ima) izdvojeni su u posebne biblioteke koje koriste i server
+i klijenti.</p>
+
+<h3>Pokretanje</h3>
+<table class="avoid">
+<tr><th>Program</th><th>Argumenti</th></tr>
+<tr><td><span class="m">Server.exe</span></td><td><span class="m">[tacke.txt]</span>; gasi se tasterom <span class="m">q</span> ili ENTER</td></tr>
+<tr><td><span class="m">RtuSimulator.exe</span></td><td><span class="m">[brojRtu] [merenjaUSekundi] [trajanjeS] [procenatVanGranica] [tacke.txt] [adresa]</span></td></tr>
+<tr><td><span class="m">Operater.exe</span></td><td><span class="m">[adresa] [trajanjeS]</span>; bez trajanja radi interaktivno</td></tr>
+</table>
+<p>Server pri pokretanju učitava tačke iz <span class="m">tacke.txt</span> (jedna tačka po redu: <span class="m">point donja gornja histerezis</span>)
+i za svaku proverava uslov <span class="m">D + H &lt; G − H</span>. RTU-ovi se povezuju na port 27001, a operateri na port 27002.</p>
+
+<!-- ===================================================================== -->
+<h2 class="page">2. Dizajn</h2>
+
+<figure>
+<svg viewBox="0 0 780 560" width="720" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Segoe UI, Arial" font-size="12">
+  <defs>
+    <marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <g id="thr"><circle r="17" fill="#fff" stroke="#222" stroke-width="1.6"/><path d="M 9,-14.5 L 15.5,-12 L 13,-5.5" fill="none" stroke="#222" stroke-width="1.6"/></g>
+  </defs>
+
+  <!-- RTU -->
+  <rect x="10" y="40" width="130" height="60" fill="#fff" stroke="#222" stroke-width="2"/>
+  <text x="20" y="60" font-weight="bold">RTU</text><text x="20" y="76" font-size="11" fill="#444">(1 … n, n = 50)</text>
+  <line x1="140" y1="72" x2="211" y2="80" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <text x="20" y="118" font-size="11">- point</text>
+  <text x="20" y="132" font-size="11">- value</text>
+  <text x="20" y="146" font-size="11">- vreme merenja</text>
+
+  <!-- Server frame -->
+  <rect x="170" y="10" width="430" height="535" fill="none" stroke="#222" stroke-width="2"/>
+  <text x="180" y="30" font-weight="bold">SCADA alarm server</text>
+
+  <!-- TR, TOP -->
+  <use href="#thr" x="230" y="80"/><text x="230" y="84" text-anchor="middle" font-size="11">TR</text>
+  <use href="#thr" x="540" y="80"/><text x="540" y="84" text-anchor="middle" font-size="11">TOP</text>
+
+  <!-- Two input buffers -->
+  <text x="305" y="132" text-anchor="middle" font-size="11" font-weight="bold">Bafer merenja</text>
+  <text x="465" y="132" text-anchor="middle" font-size="11" font-weight="bold">Bafer zahteva</text>
+  <g stroke="#222" stroke-width="1.4" fill="#fff">
+    <rect x="250" y="140" width="22" height="24"/><rect x="272" y="140" width="22" height="24"/><rect x="294" y="140" width="22" height="24"/><rect x="316" y="140" width="22" height="24"/><rect x="338" y="140" width="22" height="24"/>
+    <rect x="410" y="140" width="22" height="24"/><rect x="432" y="140" width="22" height="24"/><rect x="454" y="140" width="22" height="24"/><rect x="476" y="140" width="22" height="24"/><rect x="498" y="140" width="22" height="24"/>
+  </g>
+  <line x1="243" y1="93" x2="272" y2="136" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <text x="182" y="120" font-size="10">merenje</text>
+  <line x1="527" y1="93" x2="498" y2="136" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <text x="530" y="118" font-size="10">Connect, Get,</text>
+  <text x="530" y="130" font-size="10">Ack, odjava</text>
+
+  <!-- TOZ -->
+  <line x1="320" y1="164" x2="372" y2="216" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <line x1="450" y1="164" x2="398" y2="216" stroke="#222" stroke-width="2.2" marker-end="url(#c1)"/>
+  <text x="432" y="200" font-size="10">prednost</text>
+  <use href="#thr" x="385" y="232"/><text x="385" y="236" text-anchor="middle" font-size="11">TOZ</text>
+
+  <!-- Hash maps -->
+  <g stroke="#222" stroke-width="1.4" fill="#fff">
+    <rect x="190" y="220" width="24" height="24"/><rect x="214" y="220" width="24" height="24"/><rect x="238" y="220" width="24" height="24"/><rect x="262" y="220" width="24" height="24"/><rect x="286" y="220" width="24" height="24"/>
+    <rect x="460" y="220" width="24" height="24"/><rect x="484" y="220" width="24" height="24"/><rect x="508" y="220" width="24" height="24"/><rect x="532" y="220" width="24" height="24"/><rect x="556" y="220" width="24" height="24"/>
+  </g>
+  <line x1="366" y1="232" x2="312" y2="232" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <line x1="404" y1="232" x2="458" y2="232" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <text x="190" y="260" font-size="11" font-weight="bold">HashMapa tačaka</text>
+  <text x="190" y="274" font-size="10">- point (ključ)</text>
+  <text x="190" y="287" font-size="10">- donja, gornja granica</text>
+  <text x="190" y="300" font-size="10">- histerezis</text>
+  <text x="190" y="313" font-size="10">- pokazivač na alarm</text>
+  <text x="460" y="260" font-size="11" font-weight="bold">HashMapa alarma</text>
+  <text x="460" y="274" font-size="10">- alarmId (ključ)</text>
+  <text x="460" y="287" font-size="10">- point, value, stanje</text>
+  <text x="460" y="300" font-size="10">- vreme merenja</text>
+
+  <!-- fan-out to operator sessions -->
+  <line x1="372" y1="245" x2="250" y2="393" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <line x1="385" y1="250" x2="385" y2="393" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <line x1="398" y1="245" x2="520" y2="393" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <text x="380" y="345" font-size="10" text-anchor="end">promena</text>
+  <text x="380" y="357" font-size="10" text-anchor="end">(svim operaterima)</text>
+
+  <!-- operator list nodes -->
+  <text x="185" y="365" font-size="11" font-weight="bold">Lista operatera</text>
+  <g fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="4 3">
+    <rect x="195" y="395" width="110" height="112" rx="6"/><rect x="330" y="395" width="110" height="112" rx="6"/><rect x="465" y="395" width="110" height="112" rx="6"/>
+  </g>
+  <g stroke="#222" stroke-width="1.2" marker-start="url(#c1)" marker-end="url(#c1)">
+    <line x1="307" y1="451" x2="328" y2="451"/><line x1="442" y1="451" x2="463" y2="451"/>
+  </g>
+  <text x="201" y="412" font-size="10">operater 1</text>
+  <text x="336" y="412" font-size="10">operater 2</text>
+  <text x="471" y="412" font-size="10">operater m</text>
+  <g stroke="#222" stroke-width="1.3" fill="#fff">
+    <rect x="214" y="420" width="18" height="18"/><rect x="232" y="420" width="18" height="18"/><rect x="250" y="420" width="18" height="18"/><rect x="268" y="420" width="18" height="18"/>
+    <rect x="349" y="420" width="18" height="18"/><rect x="367" y="420" width="18" height="18"/><rect x="385" y="420" width="18" height="18"/><rect x="403" y="420" width="18" height="18"/>
+    <rect x="484" y="420" width="18" height="18"/><rect x="502" y="420" width="18" height="18"/><rect x="520" y="420" width="18" height="18"/><rect x="538" y="420" width="18" height="18"/>
+  </g>
+  <g stroke="#222" stroke-width="1.3" marker-end="url(#c1)">
+    <line x1="250" y1="438" x2="250" y2="460"/><line x1="385" y1="438" x2="385" y2="460"/><line x1="520" y1="438" x2="520" y2="460"/>
+  </g>
+  <use href="#thr" x="250" y="478"/><text x="250" y="482" text-anchor="middle" font-size="11">TS</text>
+  <use href="#thr" x="385" y="478"/><text x="385" y="482" text-anchor="middle" font-size="11">TS</text>
+  <use href="#thr" x="520" y="478"/><text x="520" y="482" text-anchor="middle" font-size="11">TS</text>
+  <text x="250" y="504" text-anchor="middle" font-size="9" fill="#444">accepted socket</text>
+  <text x="385" y="504" text-anchor="middle" font-size="9" fill="#444">accepted socket</text>
+  <text x="520" y="504" text-anchor="middle" font-size="9" fill="#444">accepted socket</text>
+  <text x="385" y="532" text-anchor="middle" font-size="10" fill="#444">izlazni bafer: 256 → najviše 10.000 poruka</text>
+
+  <!-- send bus to operator -->
+  <g fill="none" stroke="#222" stroke-width="1.4">
+    <polyline points="250,507 250,516 700,516"/>
+    <line x1="385" y1="507" x2="385" y2="516"/>
+    <line x1="520" y1="507" x2="520" y2="516"/>
+  </g>
+  <line x1="700" y1="516" x2="700" y2="322" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <text x="692" y="410" text-anchor="end" font-size="11">- lista alarma</text>
+  <text x="692" y="424" text-anchor="end" font-size="11">- novi alarm</text>
+  <text x="692" y="438" text-anchor="end" font-size="11">- promena stanja</text>
+  <text x="692" y="452" text-anchor="end" font-size="11">- brisanje alarma</text>
+
+  <!-- Operater -->
+  <rect x="630" y="200" width="140" height="60" fill="#fff" stroke="#222" stroke-width="2"/>
+  <text x="640" y="220" font-weight="bold">Operater</text><text x="640" y="236" font-size="11" fill="#444">(1 … m, m = 10)</text>
+  <use href="#thr" x="700" y="304"/><text x="700" y="308" text-anchor="middle" font-size="11">TP</text>
+  <line x1="660" y1="200" x2="557" y2="88" stroke="#222" stroke-width="1.4" marker-end="url(#c1)"/>
+  <text x="640" y="150" font-size="11">- Connect()</text>
+  <text x="640" y="164" font-size="11">- GetActiveAlarms()</text>
+  <text x="640" y="178" font-size="11">- Acknowledge(alarmId)</text>
+</svg>
+<figcaption>Slika 1. Dijagram komponenti. Krug je nit, niz polja je bafer ili hash mapa, pravougaonik je proces.</figcaption>
+</figure>
+
+<h3>Komponente i niti</h3>
+<table class="avoid">
+<tr><th>Nit</th><th>Broj</th><th>Zadužena za</th><th>Čeka na</th></tr>
+<tr><td>TR</td><td>1</td><td>prihvatanje RTU-ova (najviše 60), prijem merenja, upis u bafer merenja</td><td><span class="m">select</span> nad RTU socket-ima (timeout 100 ms, provera kraja); slobodno mesto u baferu merenja</td></tr>
+<tr><td>TOP</td><td>1</td><td>prihvatanje operatera (najviše 60), prijem Connect / GetActiveAlarms / Acknowledge, otkrivanje odjave, upis u bafer zahteva</td><td><span class="m">select</span> nad socket-ima operatera</td></tr>
+<tr><td>TOZ</td><td>1</td><td>obrada svih zahteva i merenja; jedina menja tačke, alarme i listu operatera; upis promena u izlazne bafere</td><td><span class="m">WaitForMultipleObjects</span>: bafer zahteva (prvi, prednost), događaj za kraj, bafer merenja</td></tr>
+<tr><td>TS</td><td>1 po operateru</td><td>slanje poruka iz izlaznog bafera jednom operateru; male poruke spaja u paket do 16 KB po <span class="m">send</span></td><td>semafor „ima poruka” izlaznog bafera; <span class="m">send</span> (timeout 2 s)</td></tr>
+<tr><td>TP (operater)</td><td>1</td><td>prijem poruka, lokalna lista alarma, prikaz i merenje kašnjenja</td><td><span class="m">recv</span></td></tr>
+</table>
+
+<h3>Obrazloženje</h3>
+<ul>
+  <li><b>Prijem odvojen od obrade.</b> TR i TOP samo primaju i upisuju u bafere, pa spor operater ili sporija obrada ne
+      blokiraju prijem merenja. Obrada se radi u jednoj niti (TOZ), zbog čega HashMapa tačaka, HashMapa alarma i lista
+      operatera nemaju zaključavanje: nema čekanja na lock i nema rizika od deadlock-a.</li>
+  <li><b>Dva ulazna bafera.</b> Kada bi postojao jedan bafer, potvrda operatera čekala bi iza svih merenja koja su već u
+      baferu (do 16.384). Zato TR puni bafer merenja, a TOP bafer zahteva. TOZ čeka na oba, a bafer zahteva je prvi u nizu
+      za <span class="m">WaitForMultipleObjects</span>, pa se zahtevi operatera obrađuju pre merenja koja čekaju.</li>
+  <li><b>Pun bafer merenja.</b> TR čeka na semafor slobodnih mesta i za to vreme ne čita socket-e. TCP kontrola toka tada
+      uspori RTU-ove, pa se merenja ne odbacuju.</li>
+  <li><b>Nit TS i izlazni bafer po operateru.</b> TOZ nikada ne radi <span class="m">send</span>; samo upiše poruku u
+      izlazne bafere i nastavlja. Izlazni bafer raste po potrebi (256 → 10.000 poruka), pa TOZ nikad ne čeka na operatera.
+      Kada se bafer napuni do granice, operater je spor i server ga izbacuje, a ostali operateri i obrada merenja rade
+      normalno.</li>
+  <li><b>Vreme merenja.</b> RTU pri slanju upisuje <span class="m">QueryPerformanceCounter</span> u poruku merenja; server ga
+      čuva u alarmu i prosleđuje operaterima, a operater pri prikazu računa kašnjenje od merenja do prikaza.</li>
+  <li><b>RTU simulator.</b> Jedan proces pokreće n niti, a svaka nit je jedan RTU sa svojom TCP vezom i svojim tačkama.
+      Za server je to isto kao n odvojenih procesa, a pokretanje 50 RTU-ova troši manje resursa.</li>
+</ul>
+
+<h3>Tabela prelaza alarma</h3>
+<p>D je donja granica, G gornja granica, H histerezis, v vrednost merenja. Izlazak iz granica: <span class="m">v &gt; G</span>
+ili <span class="m">v &lt; D</span>. Povratak u granice: <span class="m">v &lt; G − H</span> i <span class="m">v &gt; D + H</span>;
+vrednost između granice i granice umanjene za histerezis ne menja stanje.</p>
+<table class="avoid">
+<tr><th>Stanje</th><th>Merenje van granica</th><th>Merenje vraćeno u granice</th><th>Acknowledge(alarmId)</th></tr>
+<tr><td>tačka nema alarm</td><td>novi alarm (novi alarmId) → aktivan nepotvrđen</td><td>ništa</td><td>alarm ne postoji → ignoriše se</td></tr>
+<tr><td>aktivan nepotvrđen</td><td>bez promene</td><td>→ nestao nepotvrđen</td><td>→ aktivan potvrđen</td></tr>
+<tr><td>aktivan potvrđen</td><td>bez promene</td><td>→ brisanje</td><td>već potvrđen → ignoriše se</td></tr>
+<tr><td>nestao nepotvrđen</td><td>→ aktivan nepotvrđen (isti alarmId)</td><td>bez promene</td><td>→ brisanje</td></tr>
+</table>
+<p>Svaka promena (novi alarm, promena stanja, brisanje) šalje se svim operaterima. Kada se alarm briše, TOZ ga uklanja iz
+HashMape alarma, pokazivač na alarm u tački postavlja na NULL i tek onda oslobađa memoriju.</p>
+
+<h3>Sinhronizacija</h3>
+<table class="avoid">
+<tr><th>Struktura</th><th>Ko piše / ko čita</th><th>Zaštita</th></tr>
+<tr><td>Bafer merenja (kružni, 16.384 merenja)</td><td>TR / TOZ</td><td>kritična sekcija + semafori „slobodna mesta” i „ima podataka”</td></tr>
+<tr><td>Bafer zahteva (kružni, 1.024 zahteva)</td><td>TOP / TOZ</td><td>kritična sekcija + semafori „slobodna mesta” i „ima podataka”</td></tr>
+<tr><td>Izlazni bafer operatera (proširivi)</td><td>TOZ / TS</td><td>kritična sekcija + semafor „ima poruka”</td></tr>
+<tr><td>Lista operatera, HashMapa tačaka, HashMapa alarma</td><td>samo TOZ</td><td>nije potrebna</td></tr>
+<tr><td>Broj operatera (za ispis statusa)</td><td>TOZ / glavna nit</td><td><span class="m">InterlockedIncrement</span> / <span class="m">InterlockedDecrement</span></td></tr>
+</table>
+
+<h3>Odjava operatera</h3>
+<ol>
+  <li>TOP otkrije da je operater zatvorio vezu (<span class="m">recv</span> vrati 0 ili grešku). Izbaci njegov socket iz
+      <span class="m">select</span>-a, upiše ODJAVA u bafer zahteva i socket više ne koristi.</li>
+  <li>TOZ ukloni operatera iz liste operatera, uradi <span class="m">shutdown</span> socket-a, postavi zastavicu za kraj i
+      pozove <span class="m">ReleaseSemaphore</span> da probudi njegovu TS nit.</li>
+  <li>TS se probudi, vidi zastavicu i završi.</li>
+  <li>TOZ sačeka TS (<span class="m">WaitForSingleObject</span>) i oslobađa strukturu operatera: zatvara socket i handle
+      niti, briše izlazni bafer, kritičnu sekciju i semafor. Strukturu oslobađa samo TOZ.</li>
+</ol>
+<p><b>Spor operater.</b> Kada se izlazni bafer napuni, TOZ odmah uradi korake 2 i 3: ukloni operatera iz liste, uradi
+<span class="m">shutdown</span> i sačeka njegovu TS nit, pa operater više ne dobija poruke. Socket i struktura se oslobađaju
+tek kada od TOP-a stigne ODJAVA (TOP posle <span class="m">shutdown</span>-a vidi da je veza zatvorena). Ovo je dorada u
+odnosu na dizajn, u kom TOZ oslobađa strukturu odmah i ignoriše kasniju ODJAVA: socket se tako nikad ne zatvara dok ga TOP
+još drži u <span class="m">select</span>-u, a ista putanja oslobađa i operatera koji se odjavi bez <span class="m">Connect()</span>.</p>
+
+<h3>Format poruka</h3>
+<p>Svaka poruka ima zaglavlje <span class="m">[dužina 4 B][tip 1 B]</span> i iza njega podatke. Višebajtne vrednosti šalju
+se u mrežnom redosledu bajtova (big endian). Alarm se šalje kao
+<span class="m">alarmId (4 B) · point (4 B) · vrednost (8 B) · stanje (1 B) · vremeMerenja (8 B)</span>.</p>
+<table class="avoid">
+<tr><th>Poruka</th><th>Smer</th><th>Podaci</th></tr>
+<tr><td>MERENJE</td><td>RTU → server</td><td>point, vrednost, vremeMerenja</td></tr>
+<tr><td>CONNECT, GET_ACTIVE_ALARMS</td><td>operater → server</td><td>—</td></tr>
+<tr><td>ACKNOWLEDGE</td><td>operater → server</td><td>alarmId</td></tr>
+<tr><td>LISTA_ALARMA</td><td>server → operater</td><td>broj alarma, pa svi alarmi</td></tr>
+<tr><td>NOVI_ALARM, PROMENA_STANJA, BRISANJE_ALARMA</td><td>server → operater</td><td>alarm</td></tr>
+</table>
+<p>TR i TOP čitaju socket-e bez blokiranja i za svaku vezu čuvaju delimično primljenu poruku, pa poruka može da stigne u
+više delova. Poruka sa nepoznatim tipom ili pogrešnom dužinom zatvara vezu.</p>
+
+<h3>Uredno gašenje</h3>
+<p>Glavna nit postavi događaj za kraj TR i TOP. TR i TOP izlaze iz <span class="m">select</span> petlje, a TOP pre toga
+upiše ODJAVA za sve operatere koji su još povezani. Kada glavna nit sačeka TR i TOP, postavi događaj za kraj TOZ. Zahtevi
+imaju prednost i nad događajem za kraj, pa TOZ prvo obradi sve odjave iz bafera zahteva (sve TS niti se završe), a
+operatere koji su eventualno ostali u listi odjavi sam i završava. Glavna nit zatim zatvori listen socket-e i handle-ove,
+oslobodi bafere, HashMape i alarme i pozove <span class="m">WSACleanup</span>. Nijedna nit se ne prekida nasilno
+(<span class="m">TerminateThread</span> se ne koristi).</p>
+
+<!-- ===================================================================== -->
+<h2 class="page">3. Strukture podataka</h2>
+
+<p>Sve strukture su u statičkoj biblioteci <span class="m">StrukturePodataka</span>, napisane su bez STL-a i svaka ima
+svoje testove u projektu <span class="m">Testovi</span>.</p>
+
+<h3>3.1 Kružni bafer (<span class="m">KruzniBafer</span>)</h3>
+<p>Niz fiksne veličine sa indeksima glave i repa, za elemente proizvoljne veličine (veličina elementa se zadaje pri
+inicijalizaciji). Koristi se za bafer merenja (TR → TOZ, 16.384 merenja) i bafer zahteva (TOP → TOZ, 1.024 zahteva).
+Thread-safe je za proizvođače i potrošača: kritična sekcija štiti indekse, semafor „slobodna mesta” blokira upisivača kada
+je bafer pun, a semafor „ima podataka” blokira čitaoca kada je prazan. Upis može da čeka i na događaj za kraj, pa se nit
+koja čeka na mesto ne zaglavi pri gašenju. Upis i čitanje su O(1), a memorija je ograničena kapacitetom.</p>
+
+<h3>3.2 Hash mapa (<span class="m">HashMapa</span>)</h3>
+<p>Hash mapa sa ključem <span class="m">int</span> i vrednošću <span class="m">void*</span>, sa ulančavanjem (svaka korpa
+je jednostruko spregnuta lista čvorova). Indeks korpe računa se multiplikativnim hešom (Knuth,
+<span class="m">ključ · 2654435761 mod brojKorpi</span>), koji ravnomerno raspoređuje i uzastopne ključeve. Na serveru
+postoje dve mape sa po 4.096 korpi: tačke (ključ <i>point</i>, vrednost: granice, histerezis i pokazivač na alarm) i
+alarmi (ključ <i>alarmId</i>). Operater ima svoju mapu alarma (1.024 korpe) kao lokalnu listu. Pretraga, dodavanje i
+brisanje su prosečno O(1). Mapa nije thread-safe jer je koristi samo jedna nit (TOZ, odnosno TP).</p>
+
+<h3>3.3 Dvostruko spregnuta lista (<span class="m">Lista</span>)</h3>
+<p>Lista sa glavom, repom i brojem elemenata. Dodavanje na kraj vraća pokazivač na čvor, pa se element kasnije uklanja u
+O(1), bez pretrage. Koristi se za listu operatera: TOZ prolazi kroz listu pri svakoj promeni alarma (slanje svim
+operaterima), a struktura operatera čuva svoj čvor, pa je odjava O(1). Uništavanje liste prima funkciju za oslobađanje
+vrednosti. Koristi je samo TOZ, pa nema zaključavanje.</p>
+
+<h3>3.4 Proširivi bafer (<span class="m">ProsirivBafer</span>)</h3>
+<p>Kružni bafer koji se po potrebi udvostručava do zadate granice. Koristi se kao izlazni bafer operatera (TOZ → TS),
+počinje sa 256 poruka i raste najviše do 10.000. Upis nikad ne čeka: vraća 1 (upisano), 0 (bafer je pun na granici, pa je
+operater spor) ili −1 (nema memorije). Novi niz se alocira van kritične sekcije, pa TS ne čeka dok se memorija alocira;
+posle alokacije upisivač ponovo uđe u kritičnu sekciju i zameni niz, prepisujući elemente redom od glave. Semafor „ima
+poruka” ima maksimum veći za jedan od granice bafera, da bi TOZ mogao da probudi TS i bez poruke (pri odjavi). Upis je
+amortizovano O(1), čitanje O(1). Poruka u baferu nosi do 30 bajtova ugrađeno, a veću poruku (lista alarma) drži u dinamičkoj
+memoriji koju oslobađa TS posle slanja.</p>
+
+<h3>3.5 Testovi struktura</h3>
+<table class="avoid">
+<tr><th>Struktura</th><th>Šta se proverava</th></tr>
+<tr><td>KruzniBafer</td><td>pun i prazan bafer, prelaz preko kraja niza, događaj za kraj; 2 proizvođača i 1 potrošač, 40.000 elemenata (redosled i zbir)</td></tr>
+<tr><td>HashMapa</td><td>5.000 elemenata, duplikat ključa, brisanje, prolazak, kolizije u jednoj korpi</td></tr>
+<tr><td>Lista</td><td>dodavanje, uklanjanje sa početka, iz sredine i sa kraja, pretraga, prolazak u oba smera, 10.000 elemenata</td></tr>
+<tr><td>ProsirivBafer</td><td>rast 2 → 4 → 8 → 10 sa prelazom preko kraja niza, granica rasta, buđenje bez podatka; upisivač i čitalac u posebnim nitima, 50.000 elemenata (redosled)</td></tr>
+</table>
+<p>Pored struktura testiraju se i mreža (poruka u delovima, poruka od 100.000 B, zatvaranje veze), serijalizacija poruka,
+učitavanje tačaka i tabela prelaza alarma. Ukupno <b>5.217 provera, sve prolaze</b>.</p>
+
+<!-- ===================================================================== -->
+<h2>4. Rezultati testiranja</h2>
+
+<p>Svi testovi rađeni su na Release x64 build-u, na računaru sa procesorom Intel Core i5-1334U (10 jezgara, 12 logičkih
+procesora), 32 GB RAM i Windows 11 Pro. Server, RTU-ovi i operateri rade na istom računaru, jer je
+<span class="m">QueryPerformanceCounter</span> uporediv samo na jednom računaru. Performance counter-i su beleženi alatom
+<span class="m">typeperf</span> svake sekunde. Skripte, logovi, CSV i grafikoni nalaze se u folderu
+<span class="m">testiranje</span>.</p>
+
+<h3>4.1 Test sa malim brojem zahteva</h3>
+<p>1 RTU, 20 merenja/s tokom 10 s (20 % merenja van granica), 2 operatera bez ispisa, 1 interaktivni operater koji
+šalje <span class="m">get</span>, potvrđuje 5 alarma i ponovo šalje <span class="m">get</span>, i 1 operater koji se poveže
+tek posle slanja.</p>
+<table class="avoid">
+<tr><th>Provera</th><th>Rezultat</th></tr>
+<tr><td>Obrada merenja</td><td>poslato 200, primljeno i obrađeno 200</td></tr>
+<tr><td>Isti događaji kod svih operatera</td><td>svaki: 39 novih alarma, 17 promena stanja, 3 brisanja</td></tr>
+<tr><td>Potvrdu jednog vide svi</td><td>promene stanja posle potvrda stigle su svim operaterima (isti broj promena)</td></tr>
+<tr><td>Nestao i potvrđen alarm se briše</td><td>3 brisanja</td></tr>
+<tr><td>Novi operater dobija sve alarme</td><td>operater povezan posle testa dobio je listu od 36 alarma, koliko ima i server</td></tr>
+<tr><td>Kašnjenje merenje → prikaz</td><td>prosek 0,27–0,31 ms, najviše 1,07 ms</td></tr>
+</table>
+
+<h3>4.2 Stress test 1: 10.000 merenja/s iz 50 RTU-ova, 10 operatera</h3>
+<p>50 RTU-ova šalje ukupno 10.000 merenja u sekundi tokom 60 s, uz česte prelaze granica (20 % merenja van granica), dok
+je povezano 10 operatera. RTU-ovi su poslali <b>599.950</b> merenja (9.997 u sekundi), a server je primio i obradio svih
+<b>599.950</b>; u baferu merenja na kraju nije ostalo ništa. Svaki operater dobio je 100 novih alarma i 192.138 promena
+stanja, isto kao ostali.</p>
+<table class="avoid">
+<tr><th>Brojač</th><th class="r">Pre opterećenja</th><th class="r">Tokom opterećenja (min / prosek / max)</th><th class="r">Posle odlaska klijenata</th></tr>
+<tr><td>CPU servera (100 % = jedno jezgro)</td><td class="r">0 %</td><td class="r">20 / 103 / 183 %</td><td class="r">0 %</td></tr>
+<tr><td>CPU celog računara</td><td class="r">22 %</td><td class="r">16 / 29 / 43 %</td><td class="r">15 %</td></tr>
+<tr><td>Private Bytes servera</td><td class="r">1.684 KB</td><td class="r">2.312 / 2.334 / 2.376 KB</td><td class="r">1.652 KB</td></tr>
+<tr><td>Working Set servera</td><td class="r">5.376 KB</td><td class="r">6.408 / 6.420 / 6.444 KB</td><td class="r">6.020 KB</td></tr>
+<tr><td>Broj handle-ova servera</td><td class="r">83</td><td class="r">183</td><td class="r">84</td></tr>
+<tr><td>Broj niti servera</td><td class="r">7</td><td class="r">15 / 15,7 / 17</td><td class="r">5</td></tr>
+<tr><td>Context switch-evi u sekundi (sistem)</td><td class="r">11.887</td><td class="r">39.844 / 42.283 / 47.031</td><td class="r">7.145</td></tr>
+<tr><td>TCP segmenti u sekundi (mrežno opterećenje)</td><td class="r">30</td><td class="r">92.515 / 96.072 / 100.508</td><td class="r">5</td></tr>
+</table>
+<p class="note">Saobraćaj preko loopback-a ne vide brojači mrežne kartice, pa je mrežno opterećenje mereno brojačem
+<span class="m">TCPv4\Segments/sec</span>. Niti servera tokom rada: glavna, TR, TOP, TOZ i 10 TS, uz sistemske niti procesa.</p>
+
+<figure>
+<img class="graf" src="../testiranje/rezultati/stres_test/grafikoni/cpu.svg" alt="CPU">
+<img class="graf" src="../testiranje/rezultati/stres_test/grafikoni/memorija.svg" alt="Memorija">
+<img class="graf" src="../testiranje/rezultati/stres_test/grafikoni/handle_niti.svg" alt="Handle-ovi i niti">
+<img class="graf" src="../testiranje/rezultati/stres_test/grafikoni/context_switch.svg" alt="Context switch-evi">
+<img class="graf" src="../testiranje/rezultati/stres_test/grafikoni/mreza.svg" alt="Mreža">
+<figcaption>Slika 2. Performance counter-i tokom stress testa 1. Isprekidane linije su redom: povezivanje operatera,
+početak slanja, kraj slanja, odjava operatera.</figcaption>
+</figure>
+
+<h3>4.3 Stress test 2: vreme od merenja do prikaza alarma kod 10 operatera</h3>
+<p>Pri istom opterećenju svaki operater meri kašnjenje za svaku poruku koju je izazvalo merenje (novi alarm, promena
+stanja, brisanje), ukupno 192.238 poruka po operateru.</p>
+<table class="avoid">
+<tr><th>Operater</th><th class="r">min [ms]</th><th class="r">prosek [ms]</th><th class="r">max [ms]</th></tr>
+<tr><td>1</td><td class="r">0,035</td><td class="r">0,582</td><td class="r">8,598</td></tr>
+<tr><td>2</td><td class="r">0,043</td><td class="r">0,586</td><td class="r">8,573</td></tr>
+<tr><td>3</td><td class="r">0,039</td><td class="r">0,515</td><td class="r">8,592</td></tr>
+<tr><td>4</td><td class="r">0,045</td><td class="r">0,523</td><td class="r">8,580</td></tr>
+<tr><td>5</td><td class="r">0,049</td><td class="r">0,540</td><td class="r">8,801</td></tr>
+<tr><td>6</td><td class="r">0,051</td><td class="r">0,561</td><td class="r">8,645</td></tr>
+<tr><td>7</td><td class="r">0,048</td><td class="r">0,600</td><td class="r">9,009</td></tr>
+<tr><td>8</td><td class="r">0,049</td><td class="r">0,604</td><td class="r">8,827</td></tr>
+<tr><td>9</td><td class="r">0,054</td><td class="r">0,608</td><td class="r">8,793</td></tr>
+<tr><td>10</td><td class="r">0,051</td><td class="r">0,609</td><td class="r">8,784</td></tr>
+<tr><th>Ukupno</th><th class="r">0,035</th><th class="r">0,573</th><th class="r">9,009</th></tr>
+</table>
+<p>Prosečno kašnjenje je ispod 1 ms. Najveće vrednosti (oko 9 ms) su pojedinačni slučajevi kada sistem preključi nit,
+jer na istom računaru rade i 50 RTU niti i 10 operatera.</p>
+
+<h3>4.4 Spor operater</h3>
+<p>Jedan klijent pošalje <span class="m">Connect()</span> i više ništa ne čita, dok je povezan i jedan normalan operater, a
+50 RTU-ova šalje 10.000 merenja/s (40 % van granica) tokom 6 s. Kada izlazni bafer sporog operatera dostigne 10.000 poruka,
+server ga izbacuje („operater 1 je spor (izlazni bafer pun), izbacuje se”). Obrađeno je svih 59.958 merenja, a drugi operater
+radi normalno, sa prosečnim kašnjenjem 0,44 ms.</p>
+
+<h3>4.5 Curenje memorije i handle-ova</h3>
+<p>Jedan server prolazi kroz tri ciklusa: 10 operatera i 50 RTU-ova se povežu, šalju 5 s i odu. Handle-ovi, niti i memorija
+posle svakog ciklusa vraćaju se na istu vrednost, pa resursi ne cure.</p>
+<table class="avoid">
+<tr><th>Trenutak</th><th class="r">Handle-ovi</th><th class="r">Niti</th><th class="r">Private Bytes</th></tr>
+<tr><td>Posle pokretanja servera</td><td class="r">83</td><td class="r">7</td><td class="r">1.672 KB</td></tr>
+<tr><td>Posle 1. ciklusa</td><td class="r">84</td><td class="r">7</td><td class="r">1.700 KB</td></tr>
+<tr><td>Posle 2. ciklusa</td><td class="r">84</td><td class="r">5</td><td class="r">1.656 KB</td></tr>
+<tr><td>Posle 3. ciklusa</td><td class="r">84</td><td class="r">5</td><td class="r">1.656 KB</td></tr>
+</table>
+<p>Jedan handle više posle prvog ciklusa je jednokratna inicijalizacija WinSock-a i ne ponavlja se; broj niti padne ispod
+početnog jer sistem gasi svoje pomoćne niti.</p>
+<p><b>UMDH.</b> Heap servera se snima posle pokretanja, posle prvog i posle drugog ciklusa opterećenja, a snimci se
+porede alatom UMDH (skripta <span class="m">testiranje/skripte/umdh.ps1</span>). <!--UMDH-REZULTAT--><i>Rezultat UMDH poređenja biće dodat posle pokretanja skripte.</i><!--/UMDH-REZULTAT--></p>
+
+<h3>4.6 Uredno gašenje</h3>
+<p>U svim testovima server se ugasio tasterom <span class="m">q</span> sa izlaznim kodom 0. Sve niti završe same, a
+operateri koji su ostali povezani dobiju zatvorenu vezu.</p>
+
+<!-- ===================================================================== -->
+<h2 class="page">5. Zaključak</h2>
+<p>Implementiran je alarm server koji ispunjava zahteve zadatka: prima merenja od 50 RTU-ova, pravi alarme po granicama i
+histerezisu, prosleđuje sve promene operaterima u realnom vremenu, prihvata potvrde i novom operateru odmah šalje sve
+aktivne i nepotvrđene alarme. Pri opterećenju od 10.000 merenja u sekundi uz 10 operatera server obradi sva merenja, a
+prosečno vreme od merenja do prikaza alarma je oko 0,6 ms. Server tada troši oko jednog procesorskog jezgra i oko 2,3 MB
+privatne memorije.</p>
+<p>Ključne odluke dizajna su odvajanje prijema od obrade, dva ulazna bafera sa prednošću zahteva operatera, jedna nit
+koja jedina menja alarme (bez zaključavanja deljenih struktura) i posebna nit sa proširivim izlaznim baferom za svakog
+operatera, tako da spor operater ne usporava ni obradu ni ostale operatere. Sve strukture podataka napisane su samostalno i
+testirane, a server se gasi uredno, bez nasilnog prekidanja niti i bez curenja memorije i handle-ova.</p>
+
+<!-- ===================================================================== -->
+<h2>6. Potencijalna unapređenja</h2>
+<ul>
+  <li><b>Više od 60 klijenata.</b> TR i TOP koriste <span class="m">select</span>, koji na Windows-u podrazumevano prati
+      najviše 64 socket-a. Za veći broj RTU-ova ili operatera bolji su I/O completion port-ovi (IOCP) ili više TR niti.</li>
+  <li><b>Paralelna obrada.</b> Obradu bi moglo da radi više TOZ niti ako se tačke podele po niti (npr. po
+      <span class="m">point mod k</span>); tada bi svaka nit imala svoj deo tačaka i alarma, a alarmId bi se dodeljivao
+      atomskim brojačem.</li>
+  <li><b>Trajno čuvanje alarma.</b> Alarmi su samo u memoriji; posle restarta servera lista je prazna. Alarmi i potvrde
+      mogli bi da se upisuju u fajl ili bazu, uz istoriju (ko je i kada potvrdio alarm).</li>
+  <li><b>Kašnjenje između računara.</b> Kašnjenje se meri pomoću <span class="m">QueryPerformanceCounter</span>, koji je
+      uporediv samo na jednom računaru. Za RTU-ove i operatere na različitim računarima potrebni su sinhronizovani satovi
+      (NTP ili PTP) i apsolutno vreme u poruci.</li>
+  <li><b>Hash mapa koja raste.</b> Broj korpi je fiksan (4.096). Za mnogo više tačaka mapa bi trebalo da se proširi kada
+      prosečna dužina lanca pređe zadatu granicu.</li>
+  <li><b>Izmena tačaka bez restarta.</b> Granice i histerezis se čitaju samo pri pokretanju; mogli bi da se menjaju dok
+      server radi, posebnom porukom ili ponovnim čitanjem fajla.</li>
+  <li><b>Ponovno povezivanje.</b> Operater i RTU simulator mogli bi sami ponovo da se povežu kada veza pukne ili ih server
+      izbaci kao spore.</li>
+  <li><b>Bezbednost.</b> Veze nisu šifrovane i nema prijave operatera. Za stvarnu upotrebu potrebni su TLS i autentikacija,
+      kao i ograničenje broja zahteva po operateru.</li>
+</ul>
+
+</body>
+</html>
