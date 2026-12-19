@@ -15,6 +15,12 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="NitTOP.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Operateri.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="main.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -30,11 +36,11 @@
     <ClCompile Include="NitTR.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="OperateriStub.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="NitTOP.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Operateri.h">
       <Filter>Header Files</Filter>
     </ClInclude>

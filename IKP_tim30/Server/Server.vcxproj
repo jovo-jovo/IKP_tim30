@@ -143,14 +143,16 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="NitTOP.c" />
+    <ClCompile Include="Operateri.c" />
     <ClCompile Include="Alarmi.c" />
     <ClCompile Include="main.c" />
     <ClCompile Include="NitTOZ.c" />
     <ClCompile Include="NitTR.c" />
-    <ClCompile Include="OperateriStub.c" />
     <ClCompile Include="Tacke.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="NitTOP.h" />
     <ClInclude Include="Alarmi.h" />
     <ClInclude Include="NitTOZ.h" />
     <ClInclude Include="NitTR.h" />
