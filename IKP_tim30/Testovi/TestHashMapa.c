@@ -7,12 +7,14 @@
 
 static int g_brojOslobodjenih = 0;
 
+/* Oslobadja vrednost i broji pozive (provera da hm_unisti oslobodi sve). */
 static void oslobodiIBroji(void* vrednost)
 {
     free(vrednost);
     g_brojOslobodjenih++;
 }
 
+/* Posetilac: sabira kljuceve cija je vrednost tacno dvostruki kljuc. */
 static void saberi(int kljuc, void* vrednost, void* kontekst)
 {
     long long* zbir = (long long*)kontekst;

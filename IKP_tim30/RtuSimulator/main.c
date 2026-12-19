@@ -26,6 +26,7 @@ typedef struct {
     volatile LONG*  ukupnoPoslato;
 } ParametriRtu;
 
+/* Pseudoslucajan broj (xorshift32); svaka nit ima svoje stanje, pa nije potrebna sinhronizacija. */
 static uint32_t slucajan(uint32_t* stanje)
 {
     uint32_t x = *stanje;
@@ -36,11 +37,13 @@ static uint32_t slucajan(uint32_t* stanje)
     return x;
 }
 
+/* Pseudoslucajan broj u opsegu [0, 1). */
 static double slucajan01(uint32_t* stanje)
 {
     return (slucajan(stanje) >> 8) / 16777216.0;
 }
 
+/* Ucitava tacke iz istog fajla koji koristi server, da bi RTU znao granice. Vraca niz (free) ili NULL. */
 static TackaRtu* ucitajTacke(const char* putanja, int* broj)
 {
     FILE* fajl = NULL;
@@ -80,6 +83,7 @@ static TackaRtu* ucitajTacke(const char* putanja, int* broj)
     return tacke;
 }
 
+/* Pravi vrednost merenja: sa verovatnocom procenatVan van granica, inace sigurno u granicama uz histerezis. */
 static double napraviVrednost(const TackaRtu* t, int procenatVan, uint32_t* stanje)
 {
     double opseg = t->gornja - t->donja;
@@ -93,6 +97,7 @@ static double napraviVrednost(const TackaRtu* t, int procenatVan, uint32_t* stan
     }
 }
 
+/* Nit jednog RTU-a: svoja TCP veza i ravnomerno slanje merenja (SendMeasurement) do isteka trajanja. */
 static DWORD WINAPI nitRtu(LPVOID parametar)
 {
     ParametriRtu* p = (ParametriRtu*)parametar;
@@ -159,6 +164,7 @@ kraj:
     return 0;
 }
 
+/* RtuSimulator.exe [brojRtu] [merenjaUSekundi ukupno] [trajanjeS] [procenatVan] [tacke.txt] [adresa] */
 int main(int argc, char* argv[])
 {
     int brojRtu = (argc > 1) ? atoi(argv[1]) : 1;

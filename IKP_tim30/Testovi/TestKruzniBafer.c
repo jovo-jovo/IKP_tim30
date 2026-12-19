@@ -10,6 +10,7 @@ typedef struct {
     int pocetak;   
 } ParametriProizvodjaca;
 
+/* Nit proizvodjac: upisuje BROJ_PO_PROIZVODJACU uzastopnih brojeva od zadatog pocetka. */
 static DWORD WINAPI proizvodjac(LPVOID parametar)
 {
     ParametriProizvodjaca* p = (ParametriProizvodjaca*)parametar;

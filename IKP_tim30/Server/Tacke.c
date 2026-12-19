@@ -13,6 +13,7 @@ int tacke_proveriGranice(double donja, double gornja, double histerezis)
     return donja + histerezis < gornja - histerezis;
 }
 
+/* Da li je red prazan ili komentar (pocinje sa #). */
 static int preskociRed(const char* red)
 {
     while (*red == ' ' || *red == '\t') {

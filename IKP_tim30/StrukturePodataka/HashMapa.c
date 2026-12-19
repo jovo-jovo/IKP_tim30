@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/* Indeks korpe za kljuc (multiplikativni hash). */
 static int indeksKorpe(const HashMapa* mapa, int kljuc)
 {
     unsigned int h = (unsigned int)kljuc * 2654435761u;

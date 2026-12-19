@@ -12,6 +12,7 @@ typedef struct {
     char* pozicija;
 } KontekstListe;
 
+/* Posetilac za hm_zaSvaki: upisuje jedan alarm u poruku LISTA_ALARMA. */
 static void upisiUListu(int kljuc, void* vrednost, void* kontekst)
 {
     KontekstListe* k = (KontekstListe*)kontekst;
@@ -20,12 +21,14 @@ static void upisiUListu(int kljuc, void* vrednost, void* kontekst)
     k->pozicija += ALARM_VELICINA;
 }
 
+/* Upisuje u alarm vrednost i vreme merenja koje je izazvalo promenu. */
 static void azuriraj(Alarm* alarm, const Merenje* merenje)
 {
     alarm->vrednost = merenje->vrednost;
     alarm->vremeMerenja = merenje->vremeMerenja;
 }
 
+/* Brise alarm tacke: uklanja ga iz HashMape alarma, pokazivac u tacki postavlja na NULL, pa oslobadja memoriju. */
 static void obrisiAlarm(Alarmi* a, Tacka* tacka)
 {
     Alarm* alarm = tacka->alarm;

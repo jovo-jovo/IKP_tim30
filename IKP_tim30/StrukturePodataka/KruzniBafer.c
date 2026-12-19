@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Ceka na semafor ili dogadjaj za kraj. Vraca 1 ako je dobijen semafor, 0 ako je kraj. */
 static int cekaj(HANDLE semafor, HANDLE kraj)
 {
     DWORD rezultat;
@@ -19,6 +20,7 @@ static int cekaj(HANDLE semafor, HANDLE kraj)
     return rezultat == WAIT_OBJECT_0 + 1;
 }
 
+/* Upisuje element na kraj (posle dobijenog slobodnog mesta) i javlja da ima podataka. */
 static void stavi(KruzniBafer* kb, const void* element)
 {
     EnterCriticalSection(&kb->cs);

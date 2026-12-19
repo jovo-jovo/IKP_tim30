@@ -7,6 +7,7 @@
 
 #define TEST_FAJL "test_tacke.txt"
 
+/* Pravi merenje sa rastucim vremenom merenja. */
 static Merenje merenje(int32_t point, double vrednost)
 {
     static int64_t vreme = 0;
@@ -17,6 +18,7 @@ static Merenje merenje(int32_t point, double vrednost)
     return m;
 }
 
+/* Upisuje tekst u privremeni fajl tacaka. Vraca 1 ako je uspelo. */
 static int napisiFajl(const char* tekst)
 {
     FILE* f = NULL;
@@ -28,6 +30,7 @@ static int napisiFajl(const char* tekst)
     return 1;
 }
 
+/* Upisuje tekst u fajl i ucitava ga sa tacke_ucitaj. Vraca rezultat ucitavanja (-2 ako fajl nije napravljen). */
 static int ucitajTestFajl(const char* tekst)
 {
     HashMapa tacke;

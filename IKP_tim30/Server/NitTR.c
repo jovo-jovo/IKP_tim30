@@ -22,6 +22,7 @@ typedef struct {
     int    popunjeno;
 } VezaRtu;
 
+/* Prima sto je stiglo od RTU-a i cela merenja upisuje u bafer merenja; ostatak poruke cuva za sledeci recv. */
 static int primiOdRtu(VezaRtu* veza, ParametriTR* p)
 {
     int pozicija = 0;
@@ -73,6 +74,7 @@ static int primiOdRtu(VezaRtu* veza, ParametriTR* p)
     return RTU_OK;
 }
 
+/* Prihvata novi RTU i dodaje ga u niz veza koje prati select. */
 static void prihvatiRtu(ParametriTR* p, VezaRtu* veze, int* brojRtu)
 {
     SOCKET novi = mreza_prihvati(p->listenSocket);

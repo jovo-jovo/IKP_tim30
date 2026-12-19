@@ -7,6 +7,7 @@
 
 #define LOKALNI_BAFER 256
 
+/* Iskljucuje Nagle algoritam (TCP_NODELAY) da male poruke odmah odu, zbog kasnjenja alarma. */
 static void iskljuciNagle(SOCKET s)
 {
     BOOL ukljuceno = TRUE;

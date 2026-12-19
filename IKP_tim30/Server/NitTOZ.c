@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/* Obradjuje zahtev operatera: Connect, GetActiveAlarms, Acknowledge ili ODJAVA. */
 static void obradiZahtev(ParametriTOZ* p, const Zahtev* zahtev)
 {
     char* lista = NULL;
@@ -44,6 +45,7 @@ static void obradiZahtev(ParametriTOZ* p, const Zahtev* zahtev)
     }
 }
 
+/* Obradjuje merenje po tabeli prelaza i promenu salje svim operaterima. */
 static void obradiMerenje(ParametriTOZ* p, const Merenje* merenje)
 {
     Alarm promena;
