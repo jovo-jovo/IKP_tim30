@@ -145,10 +145,15 @@
   <ItemGroup>
     <ClCompile Include="Alarmi.c" />
     <ClCompile Include="main.c" />
+    <ClCompile Include="NitTOZ.c" />
+    <ClCompile Include="NitTR.c" />
+    <ClCompile Include="OperateriStub.c" />
     <ClCompile Include="Tacke.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Alarmi.h" />
+    <ClInclude Include="NitTOZ.h" />
+    <ClInclude Include="NitTR.h" />
     <ClInclude Include="Operateri.h" />
     <ClInclude Include="Tacke.h" />
     <ClInclude Include="Zahtev.h" />

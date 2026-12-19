@@ -24,6 +24,15 @@
     <ClCompile Include="Tacke.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="NitTOZ.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="NitTR.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="OperateriStub.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Operateri.h">
@@ -36,6 +45,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Tacke.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="NitTOZ.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="NitTR.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
