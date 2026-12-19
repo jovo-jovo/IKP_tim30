@@ -139,9 +139,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="HashMapa.c" />
     <ClCompile Include="KruzniBafer.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="HashMapa.h" />
     <ClInclude Include="KruzniBafer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

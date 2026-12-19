@@ -144,6 +144,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.c" />
+    <ClCompile Include="TestHashMapa.c" />
     <ClCompile Include="TestKruzniBafer.c" />
     <ClCompile Include="TestMreza.c" />
   </ItemGroup>

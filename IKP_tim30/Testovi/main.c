@@ -9,6 +9,7 @@ int main(void)
     test_mreza();
     test_kruzniBafer();
     test_kruzniBaferNiti();
+    test_hashMapa();
 
     printf("\nProvera: %d, palo: %d\n", g_brojProvera, g_brojPalih);
     printf(g_brojPalih == 0 ? "SVI TESTOVI SU PROSLI\n" : "IMA PALIH TESTOVA\n");

@@ -18,9 +18,15 @@
     <ClCompile Include="KruzniBafer.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="HashMapa.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="KruzniBafer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HashMapa.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

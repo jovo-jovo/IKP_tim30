@@ -21,4 +21,6 @@ void test_mreza(void);
 void test_kruzniBafer(void);
 void test_kruzniBaferNiti(void);
 
+void test_hashMapa(void);
+
 #endif

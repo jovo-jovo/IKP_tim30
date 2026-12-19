@@ -24,6 +24,9 @@
     <ClCompile Include="TestMreza.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="TestHashMapa.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Testovi.h">
