@@ -15,6 +15,12 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="TestProsirivBafer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TestLista.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="main.c">
       <Filter>Source Files</Filter>
     </ClCompile>

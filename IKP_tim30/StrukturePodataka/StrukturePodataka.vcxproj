@@ -139,10 +139,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ProsirivBafer.c" />
+    <ClCompile Include="Lista.c" />
     <ClCompile Include="HashMapa.c" />
     <ClCompile Include="KruzniBafer.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ProsirivBafer.h" />
+    <ClInclude Include="Lista.h" />
     <ClInclude Include="HashMapa.h" />
     <ClInclude Include="KruzniBafer.h" />
   </ItemGroup>

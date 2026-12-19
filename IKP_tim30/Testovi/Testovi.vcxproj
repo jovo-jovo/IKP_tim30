@@ -143,6 +143,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="TestProsirivBafer.c" />
+    <ClCompile Include="TestLista.c" />
     <ClCompile Include="..\Server\Alarmi.c" />
     <ClCompile Include="..\Server\Tacke.c" />
     <ClCompile Include="main.c" />

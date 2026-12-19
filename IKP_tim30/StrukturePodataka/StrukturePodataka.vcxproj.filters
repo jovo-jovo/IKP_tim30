@@ -15,6 +15,12 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="ProsirivBafer.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Lista.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="KruzniBafer.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -23,6 +29,12 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ProsirivBafer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Lista.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="KruzniBafer.h">
       <Filter>Header Files</Filter>
     </ClInclude>

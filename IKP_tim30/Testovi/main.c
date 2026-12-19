@@ -3,6 +3,7 @@
 int g_brojProvera = 0;
 int g_brojPalih = 0;
 
+/* Pokrece sve testove i ispisuje broj provera i palih provera. Vraca 0 ako su svi prosli. */
 int main(void)
 {
     test_poruke();
@@ -10,6 +11,9 @@ int main(void)
     test_kruzniBafer();
     test_kruzniBaferNiti();
     test_hashMapa();
+    test_lista();
+    test_prosirivBafer();
+    test_prosirivBaferNiti();
     test_tacke();
     test_alarmi();
 
