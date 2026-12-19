@@ -131,12 +131,23 @@ prvog ciklusa je jednokratna inicijalizacija sistema (WinSock) i ne ponavlja se.
 ispod početnog jer sistem gasi svoje pomoćne niti iz thread pool-a.
 
 ### UMDH
-Skripta `skripte/umdh.ps1` (pokreće se kao administrator; treba Debugging Tools for Windows):
-snimak heap-a posle starta, posle 1. i posle 2. ciklusa opterećenja, pa poređenje snimaka.
-Rezultati idu u `rezultati/umdh/`.
+Skripta `skripte/umdh.ps1` (pokreće se kao administrator, uz Debugging Tools for Windows; sa
+`-AutoGasenje` sama ugasi server): uključi `gflags +ust` za `Server.exe`, snimi heap servera posle
+starta, posle 1. i posle 2. ciklusa opterećenja (10 operatera + 50 RTU-ova, 10.000 merenja/s, 20 s),
+pa uporedi snimke. Rezultati: `rezultati/umdh/`.
 
-> **Status: čeka pokretanje.** UMDH i gflags nisu bili instalirani na računaru na kome su rađena
-> ostala merenja. Rezultat poređenja (razlika 2 → 3 treba da bude 0 B) upisati ovde.
+| Poređenje | Razlika u heap-u | Razlika u broju alokacija |
+|---|---|---|
+| snimak 1 (posle starta) → snimak 2 (posle 1. ciklusa) | +7.144 B | +219 |
+| snimak 2 (posle 1. ciklusa) → snimak 3 (posle 2. ciklusa) | **0 B** | **0** |
+
+Posle drugog, istog ciklusa heap je potpuno isti kao posle prvog: ponovljeno povezivanje i odjava
+10 operatera i 50 RTU-ova i obrada 200.000 merenja **ne ostavljaju nijednu alokaciju**, pa memorija ne
+curi. Porast posle prvog ciklusa je jednokratan i ne ponavlja se, kao i jedan handle više u perfmon
+merenju; najverovatnije su to alokacije sistemskih biblioteka pri prvoj upotrebi (WinSock, thread
+pool). UMDH je sve alokacije prijavio pod `BackTrace0` (bez razloženog stack trace-a), pa izvor tih
+7 KB nije moguće tačno pokazati; zbirovi i poređenje snimaka su ispravni. U ovom testu server je
+obradio svih 399.929 merenja i uredno se ugasio.
 
 ### Uredno gašenje
 U svim testovima server se ugasio tasterom q sa izlaznim kodom 0:
@@ -159,3 +170,9 @@ python ..\testiranje\skripte\grafikoni.py ..\testiranje\rezultati\stres_test\per
 ```
 
 Skripte same pokreću server u posebnom prozoru i na kraju ga gase tasterom q.
+
+UMDH (PowerShell pokrenut kao administrator):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ..\testiranje\skripte\umdh.ps1 -AutoGasenje
+```

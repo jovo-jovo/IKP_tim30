@@ -1,0 +1,38 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261219143740
+Username: <racunar>\<korisnik>
+RunAs User: <racunar>\<korisnik>
+Configuration Name: 
+Machine: <racunar> (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\<korisnik>\Projekti\ikp\testiranje\skripte\umdh.ps1 -AutoGasenje
+Process ID: 27920
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Current Registry Settings for Server.exe executable are: 00001000 : 00000000
+    ust - Create user mode stack trace database
+snimak: snimak1_posle_starta.txt
+ciklus 1 gotov
+snimak: snimak2_posle_ciklusa1.txt
+ciklus 2 gotov
+snimak: snimak3_posle_ciklusa2.txt
+
+
+
+
+Server je zavrsio sa kodom .
+Current Registry Settings for Server.exe executable are: 00000000 : 00000000
+
+Rezultati: C:\Users\<korisnik>\Projekti\ikp\testiranje\rezultati\umdh
+Pogledaj zbir na kraju razlika_1_2.txt i razlika_2_3.txt ("Total increase").
+**********************
+Windows PowerShell transcript end
+End time: 20261219143859
+**********************

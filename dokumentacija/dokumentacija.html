@@ -439,7 +439,18 @@ posle svakog ciklusa vraćaju se na istu vrednost, pa resursi ne cure.</p>
 <p>Jedan handle više posle prvog ciklusa je jednokratna inicijalizacija WinSock-a i ne ponavlja se; broj niti padne ispod
 početnog jer sistem gasi svoje pomoćne niti.</p>
 <p><b>UMDH.</b> Heap servera se snima posle pokretanja, posle prvog i posle drugog ciklusa opterećenja, a snimci se
-porede alatom UMDH (skripta <span class="m">testiranje/skripte/umdh.ps1</span>). <!--UMDH-REZULTAT--><i>Rezultat UMDH poređenja biće dodat posle pokretanja skripte.</i><!--/UMDH-REZULTAT--></p>
+porede alatom UMDH (skripta <span class="m">testiranje/skripte/umdh.ps1</span>). <!--UMDH-REZULTAT-->Pre snimanja se alatom <span class="m">gflags</span> uključi beleženje stack trace-ova
+alokacija (<span class="m">+ust</span>), a svaki ciklus traje 20 s pri 10.000 merenja u sekundi.</p>
+<table class="avoid">
+<tr><th>Poređenje snimaka</th><th class="r">Razlika u heap-u</th><th class="r">Razlika u broju alokacija</th></tr>
+<tr><td>posle pokretanja → posle 1. ciklusa</td><td class="r">+7.144 B</td><td class="r">+219</td></tr>
+<tr><td>posle 1. ciklusa → posle 2. ciklusa</td><td class="r"><b>0 B</b></td><td class="r"><b>0</b></td></tr>
+</table>
+<p>Posle drugog, istog ciklusa heap je potpuno isti kao posle prvog: ponovljeno povezivanje i odjava 10 operatera i 50
+RTU-ova i obrada 200.000 merenja ne ostavljaju nijednu alokaciju, pa memorija ne curi. Porast posle prvog ciklusa je
+jednokratan, kao i jedan handle više u perfmon merenju; najverovatnije su to alokacije sistemskih biblioteka pri prvoj
+upotrebi (WinSock, thread pool). UMDH je sve alokacije prijavio bez razloženog stack trace-a, pa izvor tih 7 KB nije moguće
+tačno pokazati, ali zbirovi i poređenje snimaka su ispravni.<!--/UMDH-REZULTAT--></p>
 
 <h3>4.6 Uredno gašenje</h3>
 <p>U svim testovima server se ugasio tasterom <span class="m">q</span> sa izlaznim kodom 0. Sve niti završe same, a

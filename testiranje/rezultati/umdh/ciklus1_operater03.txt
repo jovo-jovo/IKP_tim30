@@ -1,0 +1,4 @@
+[Operater] povezan na 127.0.0.1, radi 23 s
+[TP] veza sa serverom je zatvorena
+[Operater] primljeno: liste 1, novi 100, promene 64055, brisanja 0; alarma na lokalnoj listi 100
+[Operater] kasnjenje merenje -> prikaz (64155 poruka): min 0.133 ms, prosek 0.725 ms, max 8.503 ms
