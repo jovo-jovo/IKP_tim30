@@ -1,0 +1,2 @@
+[RTU] 1 RTU-ova, ukupno 20 merenja/s, 10 s, 20% van granica, 100 tacaka
+[RTU] poslato 200 merenja za 10.0 s (20 merenja/s)

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" font-family="Segoe UI, Arial" font-size="12"><rect width="100%" height="100%" fill="white"/>
+<text x="70" y="22" font-size="15" font-weight="bold">Mrezno opterecenje (TCP, ukljucen loopback)</text>
+<line x1="70" y1="255.0" x2="740" y2="255.0" stroke="#e5e5e5"/>
+<text x="64" y="259.0" text-anchor="end" fill="#555">0</text>
+<line x1="70" y1="212.0" x2="740" y2="212.0" stroke="#e5e5e5"/>
+<text x="64" y="216.0" text-anchor="end" fill="#555">22.112</text>
+<line x1="70" y1="169.0" x2="740" y2="169.0" stroke="#e5e5e5"/>
+<text x="64" y="173.0" text-anchor="end" fill="#555">44.223</text>
+<line x1="70" y1="126.0" x2="740" y2="126.0" stroke="#e5e5e5"/>
+<text x="64" y="130.0" text-anchor="end" fill="#555">66.335</text>
+<line x1="70" y1="83.0" x2="740" y2="83.0" stroke="#e5e5e5"/>
+<text x="64" y="87.0" text-anchor="end" fill="#555">88.447</text>
+<line x1="70" y1="40.0" x2="740" y2="40.0" stroke="#e5e5e5"/>
+<text x="64" y="44.0" text-anchor="end" fill="#555">110.558</text>
+<text x="70.0" y="271" text-anchor="middle" fill="#555">0</text>
+<text x="147.5" y="271" text-anchor="middle" fill="#555">10</text>
+<text x="225.0" y="271" text-anchor="middle" fill="#555">20</text>
+<text x="302.5" y="271" text-anchor="middle" fill="#555">30</text>
+<text x="380.0" y="271" text-anchor="middle" fill="#555">40</text>
+<text x="457.6" y="271" text-anchor="middle" fill="#555">50</text>
+<text x="535.1" y="271" text-anchor="middle" fill="#555">60</text>
+<text x="612.6" y="271" text-anchor="middle" fill="#555">70</text>
+<text x="690.1" y="271" text-anchor="middle" fill="#555">80</text>
+<text x="405" y="294" text-anchor="middle" fill="#555">vreme [s]</text>
+<text x="14" y="147" fill="#555" transform="rotate(-90 14 147)" text-anchor="middle">segmenata/s</text>
+<line x1="108.8" y1="40" x2="108.8" y2="255" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="125.8" y1="40" x2="125.8" y2="255" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="591.7" y1="40" x2="591.7" y2="255" stroke="#999" stroke-dasharray="4 3"/>
+<line x1="622.7" y1="40" x2="622.7" y2="255" stroke="#999" stroke-dasharray="4 3"/>
+<polyline fill="none" stroke="#bf3989" stroke-width="2" points="70.0,255.0 78.5,254.9 86.5,255.0 94.4,255.0 102.3,254.7 110.3,254.8 118.3,175.3 126.3,80.6 134.3,68.5 142.3,69.0 150.3,70.7 158.3,63.9 166.4,72.5 174.3,69.0 182.3,68.2 190.4,72.5 198.4,65.1 206.5,74.0 214.4,64.3 222.3,59.5 230.4,69.5 238.4,75.1 246.5,66.7 254.5,73.7 262.5,68.7 270.6,69.3 278.5,67.1 286.5,67.8 294.6,67.3 302.5,66.0 310.6,64.9 318.5,66.1 326.5,69.7 334.5,70.0 342.5,69.7 350.5,67.9 358.5,70.0 366.6,71.1 374.5,67.0 382.5,66.6 390.5,68.2 398.5,66.8 406.4,64.0 414.5,69.5 422.4,67.9 430.3,70.9 438.2,63.5 446.2,67.8 454.3,69.9 462.3,66.7 470.3,71.7 478.3,66.0 486.3,66.5 494.3,68.5 502.3,66.0 510.2,66.3 518.2,67.7 526.2,65.0 534.1,66.2 542.2,65.7 550.1,70.1 558.1,71.1 566.0,73.2 574.0,64.0 582.1,126.4 589.9,255.0 597.8,255.0 605.8,255.0 613.7,254.8 621.6,254.9 629.5,255.0 637.4,255.0 645.3,255.0 653.2,255.0 661.1,255.0 668.8,255.0 676.6,255.0 684.5,255.0 692.4,255.0 700.3,255.0 708.3,255.0 716.2,255.0 724.1,255.0 732.0,255.0 740.0,255.0"/>
+<rect x="510" y="48" width="12" height="3" fill="#bf3989"/><text x="527" y="53">TCPv4 Segments/sec</text>
+<line x1="70" y1="255" x2="740" y2="255" stroke="#333"/>
+<line x1="70" y1="40" x2="70" y2="255" stroke="#333"/></svg>

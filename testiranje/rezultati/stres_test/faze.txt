@@ -1,0 +1,5 @@
+   5.0 s  operateri se povezuju
+   7.2 s  RTU-ovi pocinju slanje
+  67.3 s  RTU-ovi zavrsili
+  71.3 s  operateri odjavljeni
+  88.2 s  kraj merenja

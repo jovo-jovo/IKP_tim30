@@ -1,0 +1,6 @@
+   8.0 s  ciklus 1 pocinje
+  15.2 s  ciklus 1 gotov, svi klijenti odjavljeni
+  23.2 s  ciklus 2 pocinje
+  30.3 s  ciklus 2 gotov, svi klijenti odjavljeni
+  38.3 s  ciklus 3 pocinje
+  45.5 s  ciklus 3 gotov, svi klijenti odjavljeni

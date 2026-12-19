@@ -1,0 +1,3 @@
+\Process(Server)\Handle Count
+\Process(Server)\Thread Count
+\Process(Server)\Private Bytes

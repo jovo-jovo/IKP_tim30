@@ -1,0 +1,8 @@
+\Process(Server)\% Processor Time
+\Process(Server)\Private Bytes
+\Process(Server)\Working Set
+\Process(Server)\Handle Count
+\Process(Server)\Thread Count
+\System\Context Switches/sec
+\TCPv4\Segments/sec
+\Processor(_Total)\% Processor Time

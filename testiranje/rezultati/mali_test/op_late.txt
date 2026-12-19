@@ -1,0 +1,42 @@
+[Operater] povezan na 127.0.0.1
+Komande: get = lista aktivnih alarma, ack <alarmId> = potvrdi alarm, kraj = odjava
+--- Lista alarma (36) ---
+  alarm 38, tacka 78, vrednost 58.51, aktivan nepotvrdjen
+  alarm 10, tacka 45, vrednost 65.79, nestao nepotvrdjen
+  alarm 15, tacka 58, vrednost 42.89, nestao nepotvrdjen
+  alarm 20, tacka 80, vrednost -37.40, nestao nepotvrdjen
+  alarm 25, tacka 1, vrednost 102.25, aktivan nepotvrdjen
+  alarm 30, tacka 42, vrednost -15.18, aktivan nepotvrdjen
+  alarm 35, tacka 67, vrednost 64.28, aktivan nepotvrdjen
+  alarm 2, tacka 10, vrednost 114.19, aktivan potvrdjen
+  alarm 7, tacka 31, vrednost 42.63, nestao nepotvrdjen
+  alarm 12, tacka 49, vrednost 26.22, nestao nepotvrdjen
+  alarm 17, tacka 68, vrednost -39.46, nestao nepotvrdjen
+  alarm 22, tacka 95, vrednost 57.73, aktivan nepotvrdjen
+  alarm 27, tacka 21, vrednost -4.98, aktivan nepotvrdjen
+  alarm 32, tacka 55, vrednost -69.49, aktivan nepotvrdjen
+  alarm 37, tacka 76, vrednost -64.61, aktivan nepotvrdjen
+  alarm 4, tacka 18, vrednost -5.87, aktivan potvrdjen
+  alarm 9, tacka 39, vrednost 41.08, nestao nepotvrdjen
+  alarm 14, tacka 52, vrednost -57.09, aktivan nepotvrdjen
+  alarm 19, tacka 74, vrednost 42.65, nestao nepotvrdjen
+  alarm 24, tacka 97, vrednost -29.30, nestao nepotvrdjen
+  alarm 29, tacka 35, vrednost -1.90, aktivan nepotvrdjen
+  alarm 34, tacka 63, vrednost -70.66, aktivan nepotvrdjen
+  alarm 39, tacka 93, vrednost 53.09, aktivan nepotvrdjen
+  alarm 6, tacka 29, vrednost 15.32, nestao nepotvrdjen
+  alarm 11, tacka 48, vrednost 83.15, nestao nepotvrdjen
+  alarm 16, tacka 64, vrednost 68.90, aktivan nepotvrdjen
+  alarm 21, tacka 89, vrednost -58.89, aktivan nepotvrdjen
+  alarm 26, tacka 17, vrednost -18.61, aktivan nepotvrdjen
+  alarm 31, tacka 54, vrednost 70.26, aktivan nepotvrdjen
+  alarm 36, tacka 71, vrednost -58.56, aktivan nepotvrdjen
+  alarm 8, tacka 34, vrednost 111.45, aktivan nepotvrdjen
+  alarm 13, tacka 50, vrednost -8.76, aktivan nepotvrdjen
+  alarm 18, tacka 73, vrednost -7.40, nestao nepotvrdjen
+  alarm 23, tacka 96, vrednost 57.95, aktivan nepotvrdjen
+  alarm 28, tacka 27, vrednost 113.40, aktivan nepotvrdjen
+  alarm 33, tacka 62, vrednost 56.53, aktivan nepotvrdjen
+-------------------------
+[TP] veza sa serverom je zatvorena, pritisni ENTER za kraj
+[Operater] primljeno: liste 1, novi 0, promene 0, brisanja 0; alarma na lokalnoj listi 36

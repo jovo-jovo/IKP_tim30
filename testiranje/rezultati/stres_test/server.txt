@@ -1,0 +1,185 @@
+SCADA alarm server
+[Server] ucitano 100 tacaka iz tacke.txt
+[Server] radi. RTU port 27001, operater port 27002. Za kraj pritisni ENTER ili q.
+[Operateri] operater 1 povezan (ukupno 1)
+[Operateri] operater 2 povezan (ukupno 2)
+[Operateri] operater 3 povezan (ukupno 3)
+[Operateri] operater 4 povezan (ukupno 4)
+[Operateri] operater 5 povezan (ukupno 5)
+[Operateri] operater 6 povezan (ukupno 6)
+[Operateri] operater 7 povezan (ukupno 7)
+[Operateri] operater 8 povezan (ukupno 8)
+[Operateri] operater 9 povezan (ukupno 9)
+[Operateri] operater 10 povezan (ukupno 10)
+[TR] povezan RTU (ukupno 1)
+[TR] povezan RTU (ukupno 2)
+[TR] povezan RTU (ukupno 3)
+[TR] povezan RTU (ukupno 4)
+[TR] povezan RTU (ukupno 5)
+[TR] povezan RTU (ukupno 6)
+[TR] povezan RTU (ukupno 7)
+[TR] povezan RTU (ukupno 8)
+[TR] povezan RTU (ukupno 9)
+[TR] povezan RTU (ukupno 10)
+[TR] povezan RTU (ukupno 11)
+[TR] povezan RTU (ukupno 12)
+[TR] povezan RTU (ukupno 13)
+[TR] povezan RTU (ukupno 14)
+[TR] povezan RTU (ukupno 15)
+[TR] povezan RTU (ukupno 16)
+[TR] povezan RTU (ukupno 17)
+[TR] povezan RTU (ukupno 18)
+[TR] povezan RTU (ukupno 19)
+[TR] povezan RTU (ukupno 20)
+[TR] povezan RTU (ukupno 21)
+[TR] povezan RTU (ukupno 22)
+[TR] povezan RTU (ukupno 23)
+[TR] povezan RTU (ukupno 24)
+[TR] povezan RTU (ukupno 25)
+[TR] povezan RTU (ukupno 26)
+[TR] povezan RTU (ukupno 27)
+[TR] povezan RTU (ukupno 28)
+[TR] povezan RTU (ukupno 29)
+[TR] povezan RTU (ukupno 30)
+[TR] povezan RTU (ukupno 31)
+[TR] povezan RTU (ukupno 32)
+[TR] povezan RTU (ukupno 33)
+[TR] povezan RTU (ukupno 34)
+[TR] povezan RTU (ukupno 35)
+[TR] povezan RTU (ukupno 36)
+[TR] povezan RTU (ukupno 37)
+[TR] povezan RTU (ukupno 38)
+[TR] povezan RTU (ukupno 39)
+[TR] povezan RTU (ukupno 40)
+[TR] povezan RTU (ukupno 41)
+[TR] povezan RTU (ukupno 42)
+[TR] povezan RTU (ukupno 43)
+[TR] povezan RTU (ukupno 44)
+[TR] povezan RTU (ukupno 45)
+[TR] povezan RTU (ukupno 46)
+[TR] povezan RTU (ukupno 47)
+[TR] povezan RTU (ukupno 48)
+[TR] povezan RTU (ukupno 49)
+[TR] povezan RTU (ukupno 50)
+[Server] primljeno 6011, obradjeno 6011 (6011/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 16174, obradjeno 16174 (10163/s), u baferu 1, alarma 100, operatera 10
+[Server] primljeno 26412, obradjeno 26359 (10185/s), u baferu 52, alarma 100, operatera 10
+[Server] primljeno 36497, obradjeno 36497 (10138/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 46662, obradjeno 46662 (10165/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 56828, obradjeno 56828 (10166/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 66987, obradjeno 66987 (10159/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 77159, obradjeno 77159 (10172/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 87301, obradjeno 87301 (10142/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 97472, obradjeno 97472 (10171/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 107638, obradjeno 107638 (10166/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 117801, obradjeno 117801 (10163/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 127952, obradjeno 127941 (10140/s), u baferu 10, alarma 100, operatera 10
+[Server] primljeno 138058, obradjeno 138022 (10081/s), u baferu 35, alarma 100, operatera 10
+[Server] primljeno 148076, obradjeno 148076 (10054/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 158180, obradjeno 158180 (10104/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 168330, obradjeno 168278 (10098/s), u baferu 52, alarma 100, operatera 10
+[Server] primljeno 178418, obradjeno 178418 (10140/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 188472, obradjeno 188472 (10054/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 198564, obradjeno 198564 (10092/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 208747, obradjeno 208747 (10183/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 218795, obradjeno 218795 (10048/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 228870, obradjeno 228870 (10075/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 238981, obradjeno 238950 (10080/s), u baferu 30, alarma 100, operatera 10
+[Server] primljeno 249065, obradjeno 249065 (10115/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 259169, obradjeno 259169 (10104/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 269232, obradjeno 269232 (10063/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 279408, obradjeno 279408 (10176/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 289480, obradjeno 289480 (10072/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 299575, obradjeno 299575 (10095/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 309719, obradjeno 309719 (10144/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 319792, obradjeno 319792 (10073/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 329907, obradjeno 329907 (10115/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 340076, obradjeno 340074 (10167/s), u baferu 2, alarma 100, operatera 10
+[Server] primljeno 350116, obradjeno 350116 (10042/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 360175, obradjeno 360175 (10059/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 370410, obradjeno 370364 (10189/s), u baferu 45, alarma 100, operatera 10
+[Server] primljeno 380423, obradjeno 380423 (10059/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 390508, obradjeno 390508 (10085/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 400641, obradjeno 400641 (10133/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 410657, obradjeno 410596 (9955/s), u baferu 60, alarma 100, operatera 10
+[Server] primljeno 420642, obradjeno 420642 (10046/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 430769, obradjeno 430739 (10097/s), u baferu 29, alarma 100, operatera 10
+[Server] primljeno 440958, obradjeno 440922 (10183/s), u baferu 35, alarma 100, operatera 10
+[Server] primljeno 450962, obradjeno 450962 (10040/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 461015, obradjeno 461015 (10053/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 471267, obradjeno 471231 (10216/s), u baferu 35, alarma 100, operatera 10
+[Server] primljeno 481272, obradjeno 481272 (10041/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 491342, obradjeno 491342 (10070/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 501563, obradjeno 501541 (10199/s), u baferu 21, alarma 100, operatera 10
+[Server] primljeno 511576, obradjeno 511576 (10035/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 521660, obradjeno 521660 (10084/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 531898, obradjeno 531848 (10188/s), u baferu 49, alarma 100, operatera 10
+[Server] primljeno 541874, obradjeno 541874 (10026/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 551949, obradjeno 551949 (10075/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 562113, obradjeno 562105 (10156/s), u baferu 7, alarma 100, operatera 10
+[Server] primljeno 572272, obradjeno 572189 (10084/s), u baferu 82, alarma 100, operatera 10
+[Server] primljeno 582278, obradjeno 582278 (10089/s), u baferu 0, alarma 100, operatera 10
+[Server] primljeno 592423, obradjeno 592423 (10145/s), u baferu 0, alarma 100, operatera 10
+[TR] RTU se odjavio (ostalo 49)
+[TR] RTU se odjavio (ostalo 48)
+[TR] RTU se odjavio (ostalo 47)
+[TR] RTU se odjavio (ostalo 46)
+[TR] RTU se odjavio (ostalo 45)
+[TR] RTU se odjavio (ostalo 44)
+[TR] RTU se odjavio (ostalo 43)
+[TR] RTU se odjavio (ostalo 42)
+[TR] RTU se odjavio (ostalo 41)
+[TR] RTU se odjavio (ostalo 40)
+[TR] RTU se odjavio (ostalo 39)
+[TR] RTU se odjavio (ostalo 38)
+[TR] RTU se odjavio (ostalo 37)
+[TR] RTU se odjavio (ostalo 36)
+[TR] RTU se odjavio (ostalo 35)
+[TR] RTU se odjavio (ostalo 34)
+[TR] RTU se odjavio (ostalo 33)
+[TR] RTU se odjavio (ostalo 32)
+[TR] RTU se odjavio (ostalo 31)
+[TR] RTU se odjavio (ostalo 30)
+[TR] RTU se odjavio (ostalo 29)
+[TR] RTU se odjavio (ostalo 28)
+[TR] RTU se odjavio (ostalo 27)
+[TR] RTU se odjavio (ostalo 26)
+[TR] RTU se odjavio (ostalo 25)
+[TR] RTU se odjavio (ostalo 24)
+[TR] RTU se odjavio (ostalo 23)
+[TR] RTU se odjavio (ostalo 22)
+[TR] RTU se odjavio (ostalo 21)
+[TR] RTU se odjavio (ostalo 20)
+[TR] RTU se odjavio (ostalo 19)
+[TR] RTU se odjavio (ostalo 18)
+[TR] RTU se odjavio (ostalo 17)
+[TR] RTU se odjavio (ostalo 16)
+[TR] RTU se odjavio (ostalo 15)
+[TR] RTU se odjavio (ostalo 14)
+[TR] RTU se odjavio (ostalo 13)
+[TR] RTU se odjavio (ostalo 12)
+[TR] RTU se odjavio (ostalo 11)
+[TR] RTU se odjavio (ostalo 10)
+[TR] RTU se odjavio (ostalo 9)
+[TR] RTU se odjavio (ostalo 8)
+[TR] RTU se odjavio (ostalo 7)
+[TR] RTU se odjavio (ostalo 6)
+[TR] RTU se odjavio (ostalo 5)
+[TR] RTU se odjavio (ostalo 4)
+[TR] RTU se odjavio (ostalo 3)
+[TR] RTU se odjavio (ostalo 2)
+[TR] RTU se odjavio (ostalo 1)
+[TR] RTU se odjavio (ostalo 0)
+[Server] primljeno 599950, obradjeno 599950 (7527/s), u baferu 0, alarma 100, operatera 10
+[Operateri] operater 1 odjavljen (ostalo 9)
+[Operateri] operater 2 odjavljen (ostalo 8)
+[Operateri] operater 3 odjavljen (ostalo 7)
+[Operateri] operater 4 odjavljen (ostalo 6)
+[Operateri] operater 5 odjavljen (ostalo 5)
+[Operateri] operater 6 odjavljen (ostalo 4)
+[Operateri] operater 7 odjavljen (ostalo 3)
+[Operateri] operater 9 odjavljen (ostalo 2)
+[Operateri] operater 8 odjavljen (ostalo 1)
+[Operateri] operater 10 odjavljen (ostalo 0)
+[Server] kraj: primljeno 599950, obradjeno 599950, neobradjeno u baferu 0, alarma 100, merenja za nepoznate tacke 0
+[Server] ugasen

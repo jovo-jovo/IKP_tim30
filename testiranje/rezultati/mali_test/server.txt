@@ -1,0 +1,26 @@
+SCADA alarm server
+[Server] ucitano 100 tacaka iz tacke.txt
+[Server] radi. RTU port 27001, operater port 27002. Za kraj pritisni ENTER ili q.
+[Operateri] operater 1 povezan (ukupno 1)
+[Operateri] operater 2 povezan (ukupno 2)
+[Operateri] operater 3 povezan (ukupno 3)
+[TR] povezan RTU (ukupno 1)
+[Server] primljeno 7, obradjeno 7 (7/s), u baferu 0, alarma 1, operatera 3
+[Server] primljeno 27, obradjeno 27 (20/s), u baferu 0, alarma 5, operatera 3
+[Server] primljeno 47, obradjeno 47 (20/s), u baferu 0, alarma 10, operatera 3
+[Server] primljeno 67, obradjeno 67 (20/s), u baferu 0, alarma 16, operatera 3
+[Server] primljeno 88, obradjeno 88 (21/s), u baferu 0, alarma 20, operatera 3
+[Server] primljeno 108, obradjeno 108 (20/s), u baferu 0, alarma 24, operatera 3
+[Server] primljeno 128, obradjeno 128 (20/s), u baferu 0, alarma 25, operatera 3
+[Server] primljeno 148, obradjeno 148 (20/s), u baferu 0, alarma 27, operatera 3
+[Server] primljeno 168, obradjeno 168 (20/s), u baferu 0, alarma 32, operatera 3
+[Server] primljeno 188, obradjeno 188 (20/s), u baferu 0, alarma 35, operatera 3
+[TR] RTU se odjavio (ostalo 0)
+[Server] primljeno 200, obradjeno 200 (12/s), u baferu 0, alarma 36, operatera 3
+[Operateri] operater 1 odjavljen (ostalo 2)
+[Operateri] operater 2 odjavljen (ostalo 1)
+[Operateri] operater 3 odjavljen (ostalo 0)
+[Operateri] operater 4 povezan (ukupno 1)
+[Operateri] operater 4 odjavljen (ostalo 0)
+[Server] kraj: primljeno 200, obradjeno 200, neobradjeno u baferu 0, alarma 36, merenja za nepoznate tacke 0
+[Server] ugasen
