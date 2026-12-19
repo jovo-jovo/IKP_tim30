@@ -139,6 +139,10 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="KruzniBafer.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="KruzniBafer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
