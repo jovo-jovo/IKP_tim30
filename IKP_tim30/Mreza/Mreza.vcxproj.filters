@@ -21,9 +21,15 @@
     <ClInclude Include="Mreza.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Poruke.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Mreza.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Poruke.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
